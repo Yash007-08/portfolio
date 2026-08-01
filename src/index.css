@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Base structural variables */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5em;
+  color: var(--color-text-strong);
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cinematic Neumorphism Theme */
+:root {
+  --color-bg: #08080C; /* Deep matte charcoal */
+  --color-text: rgba(255, 255, 255, 0.8);
+  --color-text-strong: #FFFFFF;
+  --color-text-muted: rgba(255, 255, 255, 0.5);
+  
+  /* High contrast off-white or subtle gold for borders */
+  --color-border: rgba(229, 231, 235, 0.15); /* #E5E7EB */
+  --color-border-hover: rgba(212, 175, 55, 0.4); /* Metallic gold highlight */
+  
+  /* Purple to Teal Gradient */
+  --color-gradient-start: #8B5CF6; /* Soft Purple */
+  --color-gradient-end: #14B8A6; /* Teal */
+  
+  --color-surface: rgba(255, 255, 255, 0.02);
+  --color-surface-hover: rgba(255, 255, 255, 0.04);
+}
+
+/* Component Utilities */
+.glass-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-hover);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+.btn-solid {
+  background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-solid:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-text-strong);
+  border: 1px solid var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  transform: translateY(-2px);
+}
+
+/* App Container */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* 3D Canvas Background */
+.canvas-container {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main Content Wrapper */
+.main-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 100px 0;
+}

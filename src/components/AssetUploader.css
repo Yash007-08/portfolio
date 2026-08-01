@@ -1,0 +1,39 @@
+.uploader-section {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 64px;
+}
+
+.upload-dropzone {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+  background: rgba(11, 11, 12, 0.5);
+  cursor: pointer;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.upload-icon {
+  margin-bottom: 24px;
+}
+
+.upload-title {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.upload-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 500px;
+}

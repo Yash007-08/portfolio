@@ -1,0 +1,98 @@
+.pipeline-section {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 120px;
+}
+
+.roadmap-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.roadmap-step {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(212, 175, 55, 0.2);
+  line-height: 1;
+}
+
+.step-content {
+  padding-right: 16px;
+}
+
+.step-title {
+  color: #fff;
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.step-desc {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.step-connector {
+  position: absolute;
+  top: 24px;
+  right: -50%;
+  width: calc(100% - 32px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.3) 0%, transparent 100%);
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .roadmap-container {
+    flex-direction: column;
+    gap: 48px;
+  }
+  .step-connector {
+    display: none;
+  }
+}
+
+.pipeline-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 80px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.metric-icon {
+  color: var(--color-accent);
+}
+
+.metric-title {
+  color: var(--color-text-strong);
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+}
+
+.metric-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
