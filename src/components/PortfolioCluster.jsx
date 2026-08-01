@@ -217,33 +217,33 @@ const videoShootData = [
 // Combine all items for filtering
 const allPortfolioItems = [...reelsData, ...postersData, ...videoShootData];
 
-// Component for Intelligent Lazy-Loaded Hover Video with Audio
-const HoverVideo = ({ src, poster, title, soundEnabled, toggleSound, onClick }) => {
+// Component for Intelligent Lazy-Loaded Hover Video with Unmuted Audio
+const HoverVideo = ({ src, poster, title, onClick }) => {
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef(null);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  };
 
   const handleVideoRef = (node) => {
     videoRef.current = node;
     if (node) {
-      node.muted = !soundEnabled;
+      node.muted = false;
       node.volume = 1.0;
       node.play().catch(() => {
-        // Fallback to muted if browser blocks unmuted hover before user gesture
-        node.muted = true;
-        node.play().catch(() => {});
-      });
-    }
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    if (videoRef.current) {
-      videoRef.current.muted = !soundEnabled;
-      videoRef.current.volume = 1.0;
-      videoRef.current.play().catch(() => {
-        if (videoRef.current) {
-          videoRef.current.muted = true;
-          videoRef.current.play().catch(() => {});
+        // Fallback to muted if browser autoplay policy blocks unmuted audio before user interaction
+        if (node) {
+          node.muted = true;
+          node.play().catch(() => {});
         }
       });
     }
@@ -253,37 +253,10 @@ const HoverVideo = ({ src, poster, title, soundEnabled, toggleSound, onClick }) 
     <div 
       className="bento-media-container cursor-pointer"
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={handleMouseLeave}
       onClick={onClick}
       style={{ position: 'relative', width: '100%', height: '100%', minHeight: '100%' }}
     >
-      <button 
-        type="button"
-        className="sound-toggle-badge"
-        onClick={(e) => {
-          e.stopPropagation();
-          toggleSound();
-        }}
-        style={{
-          position: 'absolute',
-          top: '12px',
-          right: '12px',
-          zIndex: 10,
-          background: 'rgba(0, 0, 0, 0.75)',
-          color: '#fff',
-          border: '1px solid rgba(255, 255, 255, 0.3)',
-          borderRadius: '20px',
-          padding: '6px 12px',
-          fontSize: '0.8rem',
-          fontWeight: '600',
-          cursor: 'pointer',
-          backdropFilter: 'blur(4px)',
-          transition: 'all 0.2s ease'
-        }}
-      >
-        {soundEnabled ? '🔊 Sound Enabled' : '🔇 Click to Enable Audio'}
-      </button>
-
       <img
         src={poster}
         alt={title || "Video Thumbnail"}
@@ -352,24 +325,6 @@ const LightboxVideo = ({ src }) => {
 export const PortfolioCluster = () => {
   const [filter, setFilter] = useState('All');
   const [selectedMedia, setSelectedMedia] = useState(null);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  
-  // Enable audio context automatically on user click or touch anywhere on page
-  React.useEffect(() => {
-    const handleGesture = () => {
-      setSoundEnabled(true);
-    };
-    window.addEventListener('click', handleGesture, { passive: true });
-    window.addEventListener('pointerdown', handleGesture, { passive: true });
-    return () => {
-      window.removeEventListener('click', handleGesture);
-      window.removeEventListener('pointerdown', handleGesture);
-    };
-  }, []);
-
-  const toggleSound = () => {
-    setSoundEnabled(prev => !prev);
-  };
 
   const filters = ['All', 'Shorts & Reels', 'Graphic Posters', 'Video Shoot'];
   
@@ -406,8 +361,6 @@ export const PortfolioCluster = () => {
                 src={item.src} 
                 poster={item.poster} 
                 title={item.title}
-                soundEnabled={soundEnabled}
-                toggleSound={toggleSound}
                 onClick={() => setSelectedMedia({ type: 'video', src: item.src, title: item.title })}
               />
             ) : (
