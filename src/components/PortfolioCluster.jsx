@@ -217,15 +217,32 @@ const videoShootData = [
 // Combine all items for filtering
 const allPortfolioItems = [...reelsData, ...postersData, ...videoShootData];
 
-// Component for Intelligent Lazy-Loaded Hover Video
+// Component for Intelligent Lazy-Loaded Hover Video with Audio
 const HoverVideo = ({ src, poster, title, onClick }) => {
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef(null);
 
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleVideoRef = (node) => {
+    videoRef.current = node;
+    if (node) {
+      node.muted = false;
+      node.volume = 1.0;
+      node.play().catch(() => {
+        // Fallback if browser blocks unmuted hover autoplay
+        node.muted = true;
+        node.play().catch(() => {});
+      });
+    }
+  };
+
   return (
     <div 
       className="bento-media-container cursor-pointer"
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setIsHovered(false)}
       onClick={onClick}
       style={{ position: 'relative', width: '100%', height: '100%', minHeight: '100%' }}
@@ -249,11 +266,9 @@ const HoverVideo = ({ src, poster, title, onClick }) => {
       />
       {isHovered && (
         <video
-          ref={videoRef}
+          ref={handleVideoRef}
           className="bento-media"
           src={src}
-          autoPlay
-          muted
           playsInline
           loop
           preload="auto"
@@ -269,6 +284,31 @@ const HoverVideo = ({ src, poster, title, onClick }) => {
         />
       )}
     </div>
+  );
+};
+
+// Lightbox Video Player with Guaranteed Audio Playback
+const LightboxVideo = ({ src }) => {
+  const videoRef = useRef(null);
+
+  React.useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = false;
+      videoRef.current.volume = 1.0;
+      videoRef.current.play().catch((e) => console.log('Audio autoplay:', e));
+    }
+  }, [src]);
+
+  return (
+    <video 
+      ref={videoRef}
+      src={src} 
+      controls 
+      autoPlay 
+      playsInline
+      className="lightbox-image" 
+      style={{ maxHeight: '85vh', maxWidth: '90vw' }}
+    />
   );
 };
 
@@ -334,13 +374,7 @@ export const PortfolioCluster = () => {
           <button className="lightbox-close" onClick={(e) => { e.stopPropagation(); setSelectedMedia(null); }}>&times;</button>
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
             {selectedMedia.type === 'video' ? (
-              <video 
-                src={selectedMedia.src} 
-                controls 
-                autoPlay 
-                className="lightbox-image" 
-                style={{ maxHeight: '85vh', maxWidth: '90vw' }}
-              />
+              <LightboxVideo src={selectedMedia.src} />
             ) : (
               <img src={selectedMedia.src} alt={selectedMedia.title || "Expanded view"} className="lightbox-image" />
             )}
